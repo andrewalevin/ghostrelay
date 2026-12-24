@@ -1,0 +1,57 @@
+
+[build-system]
+requires = ["setuptools>=75", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ghostrelay"
+version = "0.1.19"
+description = "Telegram bot for automated news delivery and short-link relay."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [
+    { name = "Ghostrelay contributors" }
+]
+keywords = [
+    "telegram",
+    "bot",
+    "news",
+    "rss",
+    "redis",
+    "short-links",
+    "automation"
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Framework :: AsyncIO",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Communications :: Chat",
+    "Topic :: Internet"
+]
+
+dependencies = [
+    "aiogram>=3.15",
+    "redis>=5.0",
+    "python-dotenv>=1.0",
+    "quantumlizard>=0.1",
+    "feedbeast>=0.1.14",
+    "taskbeast>=0.1.1"
+]
+
+[project.scripts]
+ghostrelay = "ghostrelay.bot:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+include-package-data = true
+
+[tool.setuptools.packages.find]
+where = ["src"]
