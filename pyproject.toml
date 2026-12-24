@@ -41,7 +41,7 @@ dependencies = [
     "aiogram>=3.15",
     "redis>=5.0",
     "python-dotenv>=1.0",
-    "quantumlizard>=0.1",
+    "quantumlizard>=0.1.6",
     "feedbeast>=0.1.14",
     "taskbeast>=0.1.1"
 ]
