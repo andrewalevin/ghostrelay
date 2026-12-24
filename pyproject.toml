@@ -41,7 +41,7 @@ dependencies = [
     "aiogram>=3.15",
     "redis>=5.0",
     "python-dotenv>=1.0",
-    "quantumlizard>=0.1.7",
+    "quantumlizard>=0.1.8",
     "feedbeast>=0.1.14",
     "taskbeast>=0.1.1"
 ]
@@ -55,4 +55,5 @@ include-package-data = true
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
 
