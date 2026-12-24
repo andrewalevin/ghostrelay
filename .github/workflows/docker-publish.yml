@@ -17,6 +17,42 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Inspect repository
+        run: |
+          echo "=== Current directory ==="
+          pwd
+
+          echo "=== Git branch and commit ==="
+          git branch --show-current
+          git log -1 --oneline
+
+          echo "=== Repository files ==="
+          find . -maxdepth 4 -type f \
+            -not -path './.git/*' | sort
+
+          echo "=== Dockerfile ==="
+          ls -la Dockerfile
+          cat Dockerfile
+
+      - name: Get latest PyPI version
+        id: pypi
+        run: |
+          VERSION=$(python -c '
+          import json
+          import urllib.request
+
+          with urllib.request.urlopen(
+              "https://pypi.org/pypi/ghostrelay/json"
+          ) as response:
+              print(json.load(response)["info"]["version"])
+          ')
+
+          echo "PyPI version: $VERSION"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v4
 
@@ -30,18 +66,20 @@ jobs:
         id: meta
         uses: docker/metadata-action@v6
         with:
-          images: YOUR_DOCKERHUB_USERNAME/ghostrelay
+          images: ${{ secrets.DOCKERHUB_USERNAME }}/ghostrelay
           tags: |
-            type=raw,value=latest,enable={{is_default_branch}}
-            type=semver,pattern={{version}}
-            type=semver,pattern={{major}}.{{minor}}
+            type=raw,value=${{ steps.pypi.outputs.version }}
+            type=raw,value=latest
 
       - name: Build and push
         uses: docker/build-push-action@v7
         with:
           context: .
+          file: ./Dockerfile
           push: true
           platforms: linux/amd64,linux/arm64
+          build-args: |
+            PACKAGE_VERSION=${{ steps.pypi.outputs.version }}
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
           cache-from: type=gha
