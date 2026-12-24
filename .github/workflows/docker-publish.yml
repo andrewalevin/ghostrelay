@@ -53,6 +53,10 @@ jobs:
           echo "PyPI version: $VERSION"
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
 
+      - name: Show versions
+        run: |
+          pip list
+
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v4
 
