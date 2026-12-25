@@ -19,7 +19,9 @@
 
 
 
-
+[![Docker Latest](https://img.shields.io/badge/Docker-latest-2496ED?logo=docker)](https://hub.docker.com/r/andrewlevin/ghostrelay/tags)
+[![Docker Version](https://img.shields.io/docker/v/andrewlevin/ghostrelay?sort=semver)](https://hub.docker.com/r/andrewlevin/ghostrelay/tags)
+[![Docker Pulls](https://img.shields.io/docker/pulls/andrewlevin/ghostrelay)](https://hub.docker.com/r/andrewlevin/ghostrelay)
 
 
 
