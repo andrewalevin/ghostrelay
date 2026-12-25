@@ -25,6 +25,9 @@ jobs:
 
     runs-on: ubuntu-latest
 
+    env:
+      DOCKERHUB_USERNAME: ${{ vars.DOCKERHUB_USERNAME || secrets.DOCKERHUB_USERNAME }}
+
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -48,6 +51,20 @@ jobs:
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
           echo "minor=$MINOR" >> "$GITHUB_OUTPUT"
 
+      - name: Validate Docker Hub credentials
+        run: |
+          if [[ -z "$DOCKERHUB_USERNAME" ]]; then
+            echo "::error::DOCKERHUB_USERNAME is missing in Variables and Secrets"
+            exit 1
+          fi
+
+          if [[ -z "$DOCKERHUB_TOKEN" ]]; then
+            echo "::error::DOCKERHUB_TOKEN is missing"
+            exit 1
+          fi
+        env:
+          DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
+
       - name: Set up QEMU
         uses: docker/setup-qemu-action@v3
 
@@ -57,7 +74,7 @@ jobs:
       - name: Log in to Docker Hub
         uses: docker/login-action@v3
         with:
-          username: ${{ vars.DOCKERHUB_USERNAME }}
+          username: ${{ env.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
 
       - name: Build and push
@@ -67,8 +84,8 @@ jobs:
           platforms: linux/amd64,linux/arm64
           push: true
           tags: |
-            ${{ vars.DOCKERHUB_USERNAME }}/ghostrelay:${{ steps.version.outputs.version }}
-            ${{ vars.DOCKERHUB_USERNAME }}/ghostrelay:${{ steps.version.outputs.minor }}
-            ${{ vars.DOCKERHUB_USERNAME }}/ghostrelay:latest
+            ${{ env.DOCKERHUB_USERNAME }}/ghostrelay:${{ steps.version.outputs.version }}
+            ${{ env.DOCKERHUB_USERNAME }}/ghostrelay:${{ steps.version.outputs.minor }}
+            ${{ env.DOCKERHUB_USERNAME }}/ghostrelay:latest
           cache-from: type=gha
           cache-to: type=gha,mode=max
