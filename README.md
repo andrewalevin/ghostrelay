@@ -16,12 +16,18 @@
 
 2
 
-[![Docker Version](https://img.shields.io/docker/v/andrewalevin/ghostrelay?sort=semver&logo=docker)](https://hub.docker.com/r/andrewalevin/ghostrelay)
-[![Docker Pulls](https://img.shields.io/docker/pulls/andrewalevin/ghostrelay?logo=docker)](https://hub.docker.com/r/andrewalevin/ghostrelay)
-[![Docker Stars](https://img.shields.io/docker/stars/andrewalevin/ghostrelay?logo=docker)](https://hub.docker.com/r/andrewalevin/ghostrelay)
-[![Docker Image Size](https://img.shields.io/docker/image-size/andrewalevin/ghostrelay/latest?logo=docker)](https://hub.docker.com/r/andrewalevin/ghostrelay)
-[![Docker Image Layers](https://img.shields.io/docker/image/layers/andrewalevin/ghostrelay/latest?logo=docker)](https://hub.docker.com/r/andrewalevin/ghostrelay)
+[![Docker Version](https://img.shields.io/docker/v/andrewlevin/ghostrelay?sort=semver&logo=docker)](https://hub.docker.com/r/andrewlevin/ghostrelay)
+[![Docker Pulls](https://img.shields.io/docker/pulls/andrewlevin/ghostrelay?logo=docker)](https://hub.docker.com/r/andrewlevin/ghostrelay)
+[![Docker Stars](https://img.shields.io/docker/stars/andrewlevin/ghostrelay?logo=docker)](https://hub.docker.com/r/andrewlevin/ghostrelay)
+[![Docker Image Size](https://img.shields.io/docker/image-size/andrewlevin/ghostrelay/latest?logo=docker)](https://hub.docker.com/r/andrewlevin/ghostrelay)
+[![Docker Image Layers](https://img.shields.io/docker/image/layers/andrewlevin/ghostrelay/latest?logo=docker)](https://hub.docker.com/r/andrewlevin/ghostrelay)
 
+
+2-2
+
+[![AMD64](https://img.shields.io/badge/AMD64-supported-brightgreen?logo=amd)](https://hub.docker.com/r/andrewlevin/ghostrelay)
+[![ARM64](https://img.shields.io/badge/ARM64-supported-brightgreen?logo=arm)](https://hub.docker.com/r/andrewlevin/ghostrelay)
+[![Multi Architecture](https://img.shields.io/badge/multi--arch-amd64%20%7C%20arm64-blue?logo=docker)](https://hub.docker.com/r/andrewlevin/ghostrelay)
 
 3
 
