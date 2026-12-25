@@ -4,11 +4,9 @@
 [![GitHub Tag](https://img.shields.io/github/v/tag/andrewalevin/ghostrelay)](https://github.com/andrewalevin/ghostrelay/tags)
 [![PyPI Release](https://github.com/andrewalevin/ghostrelay/actions/workflows/release-pypi.yml/badge.svg)](https://github.com/andrewalevin/ghostrelay/actions/workflows/release-pypi.yml)
 [![Docker Release](https://github.com/andrewalevin/ghostrelay/actions/workflows/release-docker.yml/badge.svg)](https://github.com/andrewalevin/ghostrelay/actions/workflows/release-docker.yml)
-
-
 [![PyPI Version](https://img.shields.io/pypi/v/ghostrelay?logo=pypi&logoColor=white)](https://pypi.org/project/ghostrelay/)
-[![Docker Image](https://img.shields.io/badge/Docker_Image-Available-2496ED?logo=docker)](https://hub.docker.com/r/andrewlevin/ghostrelay)
-[![Docker Tag](https://img.shields.io/badge/tag-latest-blue?logo=docker)](https://hub.docker.com/r/andrewlevin/ghostrelay/tags)
+[![Docker Latest](https://img.shields.io/badge/Docker-latest-2496ED?logo=docker)](https://hub.docker.com/r/andrewlevin/ghostrelay/tags)
+[![Docker Version](https://img.shields.io/docker/v/andrewlevin/ghostrelay?sort=semver)](https://hub.docker.com/r/andrewlevin/ghostrelay/tags)
 
 
 
@@ -19,9 +17,8 @@
 
 
 
-[![Docker Latest](https://img.shields.io/badge/Docker-latest-2496ED?logo=docker)](https://hub.docker.com/r/andrewlevin/ghostrelay/tags)
-[![Docker Version](https://img.shields.io/docker/v/andrewlevin/ghostrelay?sort=semver)](https://hub.docker.com/r/andrewlevin/ghostrelay/tags)
-[![Docker Pulls](https://img.shields.io/docker/pulls/andrewlevin/ghostrelay)](https://hub.docker.com/r/andrewlevin/ghostrelay)
+
+
 
 
 
